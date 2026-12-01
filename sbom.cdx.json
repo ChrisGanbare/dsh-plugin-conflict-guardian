@@ -1,0 +1,5 @@
+{
+  "bomFormat":"CycloneDX","specVersion":"1.5","version":1,
+  "metadata":{"component":{"type":"application","bom-ref":"pkg:npm/dsh-plugin-conflict-guardian@0.1.0","name":"dsh-plugin-conflict-guardian","version":"0.1.0","licenses":[{"license":{"id":"MIT"}}],"properties":[{"name":"guardian:host-requirement","value":"@deepseek-ai/dsh 0.2.2-rc.5 (provided by host, not redistributed)"},{"name":"guardian:runtime-requirement","value":"Node.js >=22 (provided by operator, not redistributed)"}]}},
+  "components":[],"dependencies":[{"ref":"pkg:npm/dsh-plugin-conflict-guardian@0.1.0","dependsOn":[]}]
+}

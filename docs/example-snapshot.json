@@ -1,0 +1,7 @@
+{
+  "profile":"example","complete":true,
+  "entries":[
+    {"id":"alpha","pkg":"demo-alpha","version":"1.0.0","enabled":true,"aliases":[],"resources":[{"kind":"command","key":"note.open","exclusive":true}],"bundle":"ok","deps":[],"mutex":[],"order":[]},
+    {"id":"beta","pkg":"demo-beta","version":"2.0.0","enabled":false,"aliases":[],"resources":[{"kind":"command","key":"note.open","exclusive":true}],"bundle":"ok","deps":[],"mutex":[],"order":[]}
+  ]
+}

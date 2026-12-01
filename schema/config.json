@@ -1,0 +1,20 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Conflict guardian configuration v1",
+  "type":"object","additionalProperties":false,
+  "properties":{
+    "schemaVersion":{"const":1,"default":1},"mode":{"enum":["report","apply"],"default":"report"},"scanOnMount":{"type":"boolean","default":true},
+    "limits":{"type":"object","additionalProperties":false,"default":{},"properties":{
+      "maxEntries":{"type":"integer","minimum":1,"maximum":1000,"default":1000},
+      "maxResources":{"type":"integer","minimum":1,"maximum":20000,"default":20000},
+      "maxManifestBytes":{"type":"integer","minimum":1,"maximum":262144,"default":262144},
+      "maxDepth":{"type":"integer","minimum":1,"maximum":32,"default":32}}},
+    "allowActions":{"type":"array","maxItems":128,"default":[],"items":{"type":"object","additionalProperties":false,"required":["profile","target","peer","rule","resource","action"],"properties":{
+      "profile":{"$ref":"#/$defs/key"},"target":{"$ref":"#/$defs/identity"},"peer":{"$ref":"#/$defs/identity"},"rule":{"$ref":"#/$defs/key"},"resource":{"$ref":"#/$defs/key"},"action":{"enum":["disable","restore"]}}}},
+    "suppressions":{"type":"array","maxItems":128,"default":[],"items":{"type":"object","additionalProperties":false,"required":["profile","target","peer","rule","resource","reason","until"],"properties":{
+      "profile":{"$ref":"#/$defs/key"},"target":{"$ref":"#/$defs/identity"},"peer":{"$ref":"#/$defs/identity"},"rule":{"$ref":"#/$defs/key"},"resource":{"$ref":"#/$defs/key"},"scope":{"type":"string","default":"profile","minLength":1,"maxLength":256,"pattern":"^[^*?\\[\\]\\u0000-\\u001f\\u007f]+$"},"reason":{"type":"string","minLength":1,"maxLength":160,"pattern":"^[^\\u0000-\\u001f\\u007f]+$"},"until":{"type":"string","format":"date-time","pattern":"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"}}}}
+  },"$defs":{
+    "key":{"type":"string","minLength":1,"maxLength":256,"pattern":"^[^*?\\[\\]\\u0000-\\u001f\\u007f]+$"},
+    "identity":{"type":"object","additionalProperties":false,"required":["id","pkg","version"],"properties":{"id":{"$ref":"#/$defs/key"},"pkg":{"$ref":"#/$defs/key"},"version":{"$ref":"#/$defs/key"}}}
+  }
+}

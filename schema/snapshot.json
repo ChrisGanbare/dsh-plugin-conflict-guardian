@@ -1,0 +1,13 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","title":"Guardian normalized inventory v1 (not a DSH SDK type)",
+  "type":"object","additionalProperties":false,"required":["profile","entries","complete"],"properties":{
+    "profile":{"$ref":"#/$defs/text"},"complete":{"type":"boolean"},"issues":{"type":"array","maxItems":128,"items":{"type":"string","minLength":1,"maxLength":100,"pattern":"^[a-zA-Z0-9_.:-]+$"}},"entries":{"type":"array","maxItems":1000,"items":{"$ref":"#/$defs/entry"}}},
+  "$defs":{
+    "text":{"type":"string","minLength":1,"maxLength":256,"pattern":"^[^\\u0000-\\u001f\\u007f-\\u009f\\u2028-\\u202e\\u2066-\\u2069]+$"},"texts":{"type":"array","maxItems":20000,"items":{"$ref":"#/$defs/text"}},
+    "entry":{"type":"object","additionalProperties":false,"required":["id","pkg","enabled"],"properties":{
+      "id":{"$ref":"#/$defs/text"},"pkg":{"$ref":"#/$defs/text"},"version":{"$ref":"#/$defs/text"},"enabled":{"type":"boolean"},"scope":{"$ref":"#/$defs/text"},"candidate":{"type":"boolean"},"singleton":{"type":"boolean"},"source":{"enum":["host","declaration"]},"displayName":{"$ref":"#/$defs/text"},"aliases":{"$ref":"#/$defs/texts"},"mutex":{"$ref":"#/$defs/texts"},
+      "bundle":{"enum":["ok","missing","invalid","duplicate","unsafe","unknown","not-applicable"]},"deps":{"type":"array","maxItems":20000,"items":{"$ref":"#/$defs/dep"}},"resources":{"type":"array","maxItems":20000,"items":{"$ref":"#/$defs/resource"}},"order":{"type":"array","maxItems":20000,"items":{"type":"object","additionalProperties":false,"required":["before"],"properties":{"before":{"$ref":"#/$defs/text"},"soft":{"type":"boolean"}}}}}},
+    "dep":{"type":"object","additionalProperties":false,"required":["name","range"],"properties":{"name":{"$ref":"#/$defs/text"},"range":{"$ref":"#/$defs/text"},"actual":{"anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},"optional":{"type":"boolean"}}},
+    "resource":{"type":"object","additionalProperties":false,"required":["kind","key"],"properties":{"kind":{"enum":["command","shortcut","config","route","menu","event","emit","hook","path","env","capability"]},"key":{"$ref":"#/$defs/text"},"scope":{"$ref":"#/$defs/text"},"context":{"$ref":"#/$defs/text"},"protocol":{"$ref":"#/$defs/text"},"access":{"enum":["read","write"]},"exclusive":{"type":"boolean"},"terminal":{"type":"boolean"},"directory":{"type":"boolean"}}}
+  }
+}

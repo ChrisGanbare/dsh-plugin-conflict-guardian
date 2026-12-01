@@ -1,0 +1,13 @@
+{
+  "name": "dsh-plugin-conflict-guardian",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only DSH profile conflict reports and local bundle preflight",
+  "license": "MIT",
+  "engines": { "node": ">=22", "dsh": "0.2.2-rc.5" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "exports": { ".": "./index.js", "./package.json": "./package.json", "./locale/*.json": "./locale/*.json", "./icon": "./icon.svg" },
+  "files": ["index.js", "src/", "bin/", "schema/", "cordis.patch.yml", "locale/", "icon.svg", "docs/", "LICENSE", "README.md", "SECURITY.md", "sbom.cdx.json"],
+  "scripts": { "test": "node --test" }
+}
